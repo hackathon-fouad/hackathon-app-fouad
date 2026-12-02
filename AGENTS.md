@@ -34,11 +34,12 @@ Un hook `pre-commit` (`.husky/pre-commit`, configuré par la clé `lint-staged` 
 ## Organisation du code
 
 - `api/src/index.ts` : l'API Express, les requêtes SQL avec `pg` et l'appel au copilote (`ask()`).
-- `web/index.html` et `web/src/main.ts` : le front en TypeScript sans framework. Vite redirige `/api` vers l'API en dev, nginx (`web/nginx.conf`) dans Compose.
-- `web/src/chat.ts` : le chat avec le copilote (bulles, attente, erreur, historique envoyé à `POST /api/questions`). Pas d'affichage mot par mot simulé : le copilote répond d'un bloc.
-- `web/src/router.ts` : navigation par l'adresse (`#/`, `#/prospects?n=9&q=…`). Un nouvel écran = une section de `index.html` + une entrée dans le routeur, pas de bibliothèque de routage.
-- `web/src/prospects.ts` : l'écran « Résultats de la recherche », alimenté par `POST /api/prospects/search`. Le chat y envoie les demandes de prospection repérées par `prospectRequest()` (mots-clés : un verbe de recherche puis marques, prospects ou entreprises).
-- `web/src/prospect.ts` : la fiche « Pourquoi cette entreprise ? » (`#/prospects/<id>`), alimentée par `GET /api/prospects/{id}`. Les marques du copilote sont fictives : pas de logo ni de photo, les initiales et le détail du score les remplacent.
+- `web/index.html` et `web/src/main.ts` : le front en TypeScript sans framework (barre latérale, fil d'Ariane, zone `#page`). Il ne passe plus par l'API (ADR 0009) : il lit les fichiers JSON de `web/public/data/` et les images de `web/public/images/`, au format décrit dans `docs/donnees.md`.
+- `web/src/router.ts` : navigation par l'adresse (`#/`, `#/prospection`, `#/marques/<id>`, `#/marques/<id>/preparation`). Un nouvel écran = une fonction qui remplit `#page` + une entrée dans le routeur, pas de bibliothèque de routage.
+- `web/src/data.ts` : types et lecture des JSON, avec cache. Un fichier de fiche absent veut dire « Fiche en préparation », pas une erreur.
+- `web/src/chat.ts` : le chat scénarisé (même réponse à toute question, 2 s d'attente, puis les fiches de `accueil.json`), affiché sur l'accueil (`web/src/home.ts`) et en petit par le bouton ✦ des autres pages (`web/src/mini-chat.ts`). Ne le présente pas comme une IA.
+- `web/src/prospection.ts`, `web/src/fiche.ts` (4 onglets) et `web/src/preparation.ts` : les écrans de la maquette v3. `web/src/layout.ts` regroupe les blocs communs (en-tête de marque, colonne verte, « La prochaine étape »), `web/src/dom.ts` les outils de construction du DOM.
+- Les textes fixes des écrans sont dans le code ; tout ce qui change d'une marque à l'autre est dans le JSON. N'invente pas de contenu de marque dans le code.
 - `web/src/style.css` : import de Tailwind et tokens du thème (`@theme`). Une nouvelle couleur ou un nouvel arrondi s'ajoute ici, puis s'utilise par son nom (`bg-primary`, `rounded-card`).
 - Icônes : `lucide`, sans framework. Écris `<i data-lucide="nom">` dans le HTML et ajoute l'icône à l'appel `createIcons` de `web/src/main.ts`. Police : Poppins, servie par `@fontsource/poppins` (pas de Google Fonts : la démo doit marcher hors ligne).
 - Les éléments de la maquette non branchés sur l'API portent `aria-disabled="true"` et `title="Bientôt disponible"`. Ne leur invente pas de comportement simulé.
@@ -57,6 +58,7 @@ Les choix de `docs/adr/` sont actés. Toute réponse, tout code et toute command
 | 0002 | Tout tourne dans le Dev Container et `compose.yaml` | Installer Node, Postgres ou des outils sur la machine hôte |
 | 0007 | L'API appelle `POST {COPILOT_URL}/ask` du copilote de l'équipe data (remplace l'ADR 0003) | Appeler Ollama ou un autre LLM directement, SDK `openai`, LangChain, modifier ou copier le code du copilote dans ce dépôt |
 | 0008 | Le copilote vise l'Ollama de Compose, ou celui de l'hôte via `COPILOT_OLLAMA_HOST` | Rendre l'Ollama de l'hôte obligatoire, retirer le service `ollama` de Compose |
+| 0009 | En ligne, front statique sur Vercel qui lit `web/public/data/*.json` ; chat de l'accueil scénarisé | Héberger un LLM, ajouter un backend ou une base pour la version en ligne, présenter le chat comme une vraie IA |
 | 0004 | PostgreSQL 17 avec le driver `pg` | MySQL, MariaDB, SQLite, MongoDB, un ORM, une syntaxe SQL propre à un autre moteur |
 | 0005 | Contrat d'API écrit à la main dans `openapi.yaml` | Générer le contrat, ou le remplacer par une route `/docs` |
 | 0006 | Styles en Tailwind CSS 4, tokens dans `web/src/style.css` | CSS écrit à la main, Bootstrap, valeurs en dur comme `p-[13px]` ou `#4f46e5` dans les classes, noms de classes construits par concaténation |

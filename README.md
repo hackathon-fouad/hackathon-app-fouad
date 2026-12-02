@@ -1,13 +1,15 @@
-# Hackathon : questions à l'IA
+# Givaudan Sales Intelligence
 
-Une page web où l'on pose une question à une IA. L'API transmet la question au copilote commercial de l'équipe data, qui répond à partir des documents de Givaudan, puis enregistre la question et la réponse dans PostgreSQL. La page affiche les dix dernières.
+Un assistant de prospection pour les commerciaux de Givaudan : un chat propose des marques de cosmétiques à explorer, chacune avec une fiche (score, marché, produits, actualités) et un premier message prêt à personnaliser.
+
+**Version en ligne (ADR 0009).** Le front est statique : il lit des fichiers JSON et des images fournis par l'équipe data (`web/public/`, format dans [`docs/donnees.md`](docs/donnees.md)). Le chat de l'accueil est scénarisé, et les données sont simulées. L'API Express, PostgreSQL et le copilote IA de l'équipe data restent dans `compose.yaml`.
 
 ## Stack
 
 | Partie | Techno | Dossier |
 |---|---|---|
 | API | Node 24, TypeScript, Express, `pg` | `api/` |
-| Front | Vite, TypeScript sans framework | `web/` |
+| Front | Vite, TypeScript sans framework, Tailwind CSS | `web/` (données dans `web/public/`) |
 | Base | PostgreSQL 17 | `db/init/` (schéma et données de test) |
 | IA | Copilote de l'équipe data (FastAPI, ChromaDB, Ollama), appelé sur `POST /ask` | [`sergiovanni/Casque-projet_data`](https://github.com/sergiovanni/Casque-projet_data), service `copilot` de `compose.yaml` |
 | Service du front | nginx, qui relaie `/api` vers l'API | `web/Dockerfile`, `web/nginx.conf` |
@@ -22,7 +24,7 @@ Prérequis : Docker.
 docker compose up
 ```
 
-Ouvrir http://localhost:8080 et poser une question. Compose construit l'API, le front et le copilote, démarre PostgreSQL et Ollama, indexe les documents du copilote, puis lance le reste.
+Ouvrir http://localhost:8080. Compose construit l'API, le front et le copilote, démarre PostgreSQL et Ollama, indexe les documents du copilote, puis lance le reste.
 
 Le premier lancement télécharge les modèles `llama3.2:3b` et `nomic-embed-text` (environ 2,3 Go) dans le volume `ollama`. Les lancements suivants les réutilisent. Le modèle tourne sur le processeur : une réponse peut prendre une à deux minutes.
 
@@ -40,6 +42,10 @@ docker compose up -d
 Le fichier `.env` à la racine n'est pas commité. Le supprimer pour revenir à l'Ollama de Compose.
 
 Le copilote est construit depuis son dépôt GitHub, figé sur un commit dans `compose.yaml`. Pour prendre une nouvelle version, changer ce commit par une pull request.
+
+## Mettre en ligne
+
+Le front se déploie sur Vercel (offre Hobby) : importer le dépôt, choisir le Root Directory `web` et le preset Vite. Chaque fusion sur `main` redéploie la production, chaque pull request reçoit une URL de prévisualisation. Aucune variable d'environnement n'est nécessaire.
 
 ## Développer
 
