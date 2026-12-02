@@ -1,0 +1,89 @@
+{
+  "titre": "9 marques. De nouvelles perspectives",
+  "requete": "Trouver 9 marques de cosmétiques locales et régionales à accompagner…",
+  "filtre": "Cosmétiques naturels et bio",
+  "tri": "Tri : score décroissant",
+  "prospects": [
+    {
+      "id": "endro",
+      "rang": 1,
+      "nom": "Endro Cosmétiques",
+      "logo": "/images/logos/endro.png",
+      "score": 98,
+      "region": "Bretagne",
+      "description": "Cosmétiques naturels et bio, soins visage, déodorants, shampoings et produits solides."
+    },
+    {
+      "id": "la-canopee",
+      "rang": 2,
+      "nom": "La Canopée",
+      "logo": "/images/logos/la-canopee.png",
+      "score": 90,
+      "region": "Grasse",
+      "description": "Soins visage naturels et vegan : sérums, crèmes hydratantes et nettoyants aux ingrédients végétaux."
+    },
+    {
+      "id": "oden",
+      "rang": 3,
+      "nom": "Oden",
+      "logo": "/images/logos/oden.png",
+      "score": 88,
+      "region": "France",
+      "description": "Soins botaniques fabriqués à partir d'ingrédients naturels français : huiles végétales, sérums, soins visage."
+    },
+    {
+      "id": "laboratoires-de-biarritz",
+      "rang": 4,
+      "nom": "Laboratoires de Biarritz",
+      "logo": "/images/logos/laboratoires-de-biarritz.png",
+      "score": 98,
+      "region": "Pays-Basque",
+      "description": "Dermocosmétiques bio : protections solaires, soins après-soleil et produits pour peaux sensibles."
+    },
+    {
+      "id": "comme-avant",
+      "rang": 5,
+      "nom": "Comme Avant",
+      "logo": "/images/logos/comme-avant.png",
+      "score": 80,
+      "region": "Marseille",
+      "description": "Cosmétiques minimalistes et naturels : savons, shampoings solides, dentifrices et soins du corps."
+    },
+    {
+      "id": "alphanova",
+      "rang": 6,
+      "nom": "Alphanova",
+      "logo": "/images/logos/alphanova.png",
+      "score": 75,
+      "region": "Provence",
+      "description": "Soins dermocosmétiques naturels pour toute la famille : solaires, produits bébé, hygiène et soins visage."
+    },
+    {
+      "id": "pulpe-de-vie",
+      "rang": 7,
+      "nom": "Pulpe de Vie",
+      "logo": "/images/logos/pulpe-de-vie.png",
+      "score": 72,
+      "region": "Provence",
+      "description": "Cosmétiques naturels et responsables issus de fruits et légumes revalorisés."
+    },
+    {
+      "id": "bivouak",
+      "rang": 8,
+      "nom": "Bivouak",
+      "logo": "/images/logos/bivouak.png",
+      "score": 70,
+      "region": "Auvergne",
+      "description": "Cosmétiques bio pour hommes, alliant artisanat et esprit d'aventure."
+    },
+    {
+      "id": "madara",
+      "rang": 9,
+      "nom": "Mádara",
+      "logo": "/images/logos/madara.png",
+      "score": 68,
+      "region": "Riga",
+      "description": "Cosmétiques naturels inspirés des plantes nordiques, alliant nature et science."
+    }
+  ]
+}

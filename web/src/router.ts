@@ -1,77 +1,55 @@
 // Navigation par l'adresse (#/…) : le bouton précédent du navigateur fonctionne,
-// sans bibliothèque de routage. Chaque écran est une section de index.html.
-//   #/                          le chat
-//   #/prospects?n=9&q=…         les résultats de prospection (issue #31)
-//   #/prospects/<id>            la fiche « Pourquoi cette entreprise ? » (issue #33)
+// sans bibliothèque de routage.
+//   #/                              l'accueil et son chat
+//   #/prospection                   les 9 marques
+//   #/marques/<id>                  la fiche d'une marque (4 onglets)
+//   #/marques/<id>/preparation      « Préparer l'échange »
 
 export type Route =
-  | { view: 'chat' }
-  | { view: 'prospects'; query: string; limit: number }
-  | { view: 'prospect'; id: string };
+  | { view: 'home' }
+  | { view: 'prospection' }
+  | { view: 'fiche'; id: string }
+  | { view: 'preparation'; id: string };
 
 const TITLES: Record<Route['view'], string> = {
-  chat: 'Nouveau chat',
-  prospects: 'Résultats de la recherche',
-  prospect: 'Pourquoi cette entreprise ?',
+  home: 'Accueil',
+  prospection: 'Marques à explorer',
+  fiche: 'Fiche entreprise',
+  preparation: "Préparer l'échange",
 };
-
-export function prospectsHash(query: string, limit: number): string {
-  const params = new URLSearchParams({ n: String(limit), q: query });
-  return `#/prospects?${params}`;
-}
 
 export function parseRoute(hash: string): Route {
-  const [path, search = ''] = hash.replace(/^#/, '').split('?');
-  const detail = path.match(/^\/prospects\/([a-z0-9-]{1,100})$/);
-  if (detail) return { view: 'prospect', id: detail[1] };
-  if (path === '/prospects') {
-    const params = new URLSearchParams(search);
-    const limit = Number(params.get('n'));
-    return {
-      view: 'prospects',
-      query: params.get('q') ?? '',
-      limit: Number.isInteger(limit) && limit >= 1 && limit <= 50 ? limit : 9,
-    };
-  }
-  return { view: 'chat' };
+  const path = hash.replace(/^#/, '').split('?')[0];
+  if (path === '/prospection') return { view: 'prospection' };
+  const brand = path.match(/^\/marques\/([a-z0-9-]{1,100})(\/preparation)?$/);
+  if (brand) return brand[2] ? { view: 'preparation', id: brand[1] } : { view: 'fiche', id: brand[1] };
+  return { view: 'home' };
 }
 
-export function navigate(hash: string) {
-  if (location.hash === hash) {
-    // Même adresse : hashchange ne se déclenche pas, on réaffiche à la main
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
-  } else {
-    location.hash = hash;
-  }
-}
+export type Screen = (route: Route, isCurrent: () => boolean) => Promise<void> | void;
 
-type Screens = {
-  chat: () => void;
-  prospects: (route: { query: string; limit: number }) => void;
-  prospect: (route: { id: string }) => void;
-};
-
-export function initRouter(screens: Screens) {
-  const title = document.querySelector('#page-title')!;
-  const homeLink = document.querySelector('#nav-home')!;
-  const views = {
-    chat: document.querySelector<HTMLElement>('#view-chat')!,
-    prospects: document.querySelector<HTMLElement>('#view-prospects')!,
-    prospect: document.querySelector<HTMLElement>('#view-prospect')!,
-  };
+export function initRouter(screens: Record<Route['view'], Screen>) {
+  const page = document.querySelector<HTMLElement>('#page')!;
+  const scroller = document.querySelector<HTMLElement>('#scroller')!;
+  let renderId = 0;
 
   function render() {
     const route = parseRoute(location.hash);
-    for (const [name, element] of Object.entries(views)) {
-      element.hidden = name !== route.view;
-    }
-    title.textContent = TITLES[route.view];
+    const id = ++renderId;
     document.title = `Givaudan · ${TITLES[route.view]}`;
-    if (route.view === 'chat') homeLink.setAttribute('aria-current', 'page');
-    else homeLink.removeAttribute('aria-current');
-    if (route.view === 'prospects') screens.prospects(route);
-    else if (route.view === 'prospect') screens.prospect(route);
-    else screens.chat();
+
+    // « Marques » reste actif sur la prospection, la fiche et la préparation
+    const section = route.view === 'home' ? 'home' : 'brands';
+    for (const item of document.querySelectorAll('[data-nav]')) {
+      if (item.getAttribute('data-nav') === section) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    }
+
+    page.replaceChildren();
+    scroller.scrollTo(0, 0);
+    window.scrollTo(0, 0);
+    // Un écran lent ne doit pas écraser celui qu'on a ouvert entre-temps
+    void screens[route.view](route, () => id === renderId);
   }
 
   window.addEventListener('hashchange', render);

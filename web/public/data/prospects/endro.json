@@ -1,0 +1,137 @@
+{
+  "id": "endro",
+  "nom": "Endro Cosmétiques",
+  "logo": "/images/logos/endro.png",
+  "accroche": "Cosmétiques naturels et bio : soins visage, déodorants, shampoings et produits solides.",
+  "etiquettes": [
+    "Bretagne",
+    "Naturel et Bio"
+  ],
+  "score": 98,
+  "visuels": {
+    "vue_ensemble": "/images/prospects/endro/bandeau-vue.jpg",
+    "marche": "/images/prospects/endro/bandeau-marche.jpg",
+    "produits": "/images/prospects/endro/bandeau-produits.jpg",
+    "actualites": "/images/prospects/endro/bandeau-actualites.jpg",
+    "preparation": "/images/prospects/endro/bandeau-preparation.jpg"
+  },
+  "vue_ensemble": {
+    "indicateurs": [
+      {
+        "libelle": "Secteur",
+        "valeur": "Cosmétique"
+      },
+      {
+        "libelle": "Marchés indiqués",
+        "valeur": "Europe, Asie"
+      },
+      {
+        "libelle": "Positionnement",
+        "valeur": "Naturel premium"
+      }
+    ],
+    "resume": "Endro développe des soins du visage, du corps et des cheveux avec une attention particulière à la composition des formules et à l'origine des ingrédients. Son offre réunit notamment crèmes hydratantes, sérums, déodorants et shampoings solides.",
+    "opportunite": "Explorer une expérience sensorielle cohérente avec ses engagements."
+  },
+  "marche": {
+    "image": "/images/prospects/endro/marche.jpg",
+    "tendances": [
+      {
+        "titre": "Naturalité et transparence",
+        "evolution": "Ingrédients végétaux, formules minimalistes et origine des ingrédients.",
+        "angle": "Une signature olfactive subtile, cohérente avec la promesse naturelle."
+      },
+      {
+        "titre": "Responsabilité",
+        "evolution": "Réduction des emballages et attentes de fabrication plus responsable.",
+        "angle": "Les contraintes de formulation et d'éco-conception."
+      },
+      {
+        "titre": "Rituels bien-être",
+        "evolution": "Soins relaxants et expériences sensorielles au cœur des routines.",
+        "angle": "L'association des textures, des parfums et des usages."
+      }
+    ],
+    "question": {
+      "texte": "Quelle expérience souhaitez-vous faire ressentir à vos clients ?",
+      "explication": "Une question ouverte pour révéler le besoin avant de proposer une solution."
+    }
+  },
+  "produits": {
+    "introduction": "Développez une approche commerciale adaptée à l'univers d'Endro Cosmétiques, en valorisant son identité, ses engagements et son positionnement sur le marché des soins cosmétiques.",
+    "offre": {
+      "image": "/images/prospects/endro/offre.jpg",
+      "titre": "Une offre complète, un engagement clair.",
+      "texte": "Crèmes hydratantes, sérums, soins anti-âge, nettoyants, déodorants et shampoings : Endro couvre le visage, le corps et les cheveux.",
+      "signature": "Clean Beauty · soins responsables et accessibles"
+    },
+    "chiffres": [
+      {
+        "valeur": "100%",
+        "libelle": "D'ingrédients d'origine naturelle"
+      },
+      {
+        "valeur": "Cosmos",
+        "libelle": "Organic Certification indiquée"
+      },
+      {
+        "valeur": "Lannion",
+        "libelle": "Conception dans son propre atelier"
+      }
+    ],
+    "valeurs": [
+      "Naturalité",
+      "Consommation responsable",
+      "Accessibilité"
+    ]
+  },
+  "signaux": [
+    {
+      "categorie": "Innovation produit",
+      "titre": "Une nouvelle gamme éco-responsable",
+      "source": null,
+      "date": null,
+      "utilite": "Un lancement de gamme ouvre une fenêtre pour proposer des ingrédients et des fragrances alignés avec l'éco-conception.",
+      "question": "Quel calendrier et quelles attentes sensorielles ?"
+    },
+    {
+      "categorie": "Sensorialité",
+      "titre": "Un intérêt pour les fragrances naturelles",
+      "source": null,
+      "date": null,
+      "utilite": "Une piste de différenciation à confronter aux priorités de la marque : naturalité, bio et ancrage breton.",
+      "question": "Quelle place pour le parfum dans les prochains soins ?"
+    }
+  ],
+  "preparation": {
+    "angle": {
+      "titre": "Une expérience sensorielle en accord avec la naturalité et l'accessibilité.",
+      "texte": "Partir des soins solides et des engagements d'Endro, puis explorer la place du parfum dans ses prochains développements. Ouvrir la discussion, sans présumer d'un besoin."
+    },
+    "message": {
+      "objet": "Endro × Givaudan — explorer vos prochaines signatures sensorielles",
+      "paragraphes": [
+        "Votre approche des cosmétiques naturels et des soins solides chez Endro fait écho à nos réflexions sur l'expérience sensorielle.",
+        "Chez Givaudan, nous aimerions explorer avec vous des pistes olfactives cohérentes avec vos engagements de naturalité et d'accessibilité.",
+        "Quelle place souhaitez-vous donner au parfum dans vos prochains soins ?",
+        "Seriez-vous disponible pour un premier échange de 20 minutes afin de partager vos priorités ?"
+      ]
+    },
+    "contact": {
+      "role": "Responsable R&D / Développement produit",
+      "pourquoi": "Le bon interlocuteur pour parler formulation, sensorialité et prochains lancements.",
+      "nom": null,
+      "email": null
+    },
+    "question": {
+      "texte": "Quelle place souhaitez-vous donner au parfum dans vos prochains soins ?",
+      "objectif": "Faire émerger leurs priorités avant de proposer une piste olfactive."
+    },
+    "a_confirmer": "Priorités produit et calendrier, contraintes de formulation, attentes de naturalité et sources des signaux."
+  },
+  "donnees": {
+    "statut": "simulé",
+    "confiance": "moyen",
+    "sources": []
+  }
+}
