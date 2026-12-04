@@ -1,7 +1,5 @@
 # Rétrospective collaboration
 
-> Premier jet rédigé à partir de l'historique du dépôt. Les passages `À COMPLÉTER` demandent un souvenir ou un avis que le dépôt ne contient pas.
-
 ## Le contexte
 
 Un seul développeur sur ce dépôt (tech-lead), une équipe data qui maintient le copilote dans son propre dépôt ([`sergiovanni/Casque-projet_data`](https://github.com/sergiovanni/Casque-projet_data)) et fournit les contenus des marques. Deux semaines : 10–12 novembre 2026, puis 2–4 décembre 2026.
@@ -23,15 +21,16 @@ Un seul développeur sur ce dépôt (tech-lead), une équipe data qui maintient 
 
 - **Une frontière nette avec l'équipe data.** Le copilote est appelé sur un contrat (`POST /ask`), jamais copié ni modifié ici ; il est figé sur un commit, et on change ce commit par pull request (ADR 0007). Pour la v3, le format des données est écrit dans [`docs/donnees.md`](../donnees.md) : l'équipe data livre des fichiers, sans toucher au code.
 - **Chaque changement a une issue, une pull request et un `Closes #N`.** L'historique se relit sans moi.
+- **Le blocage du 2 décembre s'est résolu en équipe.** Les échanges avec l'équipe data passaient par Discord et à l'oral pendant les réunions. Le 2 décembre, en voulant mettre le modèle en ligne, nous avons constaté ensemble qu'aucun hébergement gratuit ne le faisait tourner. Le contournement a été décidé le jour même : un front statique, alimenté par les JSON que l'équipe data rédige à partir de son travail (ADR 0009, [#38](https://github.com/hackathon-fouad/hackathon-app-fouad/issues/38)), en ligne le soir même.
 - **Les problèmes sont mesurés avant d'être corrigés.** #26 donne des temps (36 s de lecture, 70 s d'écriture), #27 la mesure après correction.
 
 ## Ce qui n'a pas marché, et ma part
 
-- **Personne n'a relu mes pull requests.** Toutes sont ouvertes et fusionnées par moi, souvent dans l'heure. La règle « `qualite` vert » remplaçait la relecture, alors qu'elle ne voit ni la logique ni la cohérence avec les ADR. C'est mon choix de tech-lead, pour aller vite.
+- **Je suis le seul relecteur de mes pull requests.** Je les relis pour vérifier qu'elles respectent ce que j'ai voulu mettre en place et les ADR, puis je les fusionne moi-même, souvent dans l'heure. Personne d'autre ne les relit : un oubli que je ne vois pas passe, comme ceux relevés par l'audit du 4 décembre (voir la [rétrospective IA](ia.md)). C'est mon choix de tech-lead, pour aller vite.
 - **Les mises à jour de dépendances ont été ignorées trois semaines.** J'ai activé Dependabot (#2) sans prévoir qui traitait ses pull requests.
 - **Le changement de cap du 2 décembre est arrivé tard.** La décision de ne pas mettre l'IA en ligne (ADR 0009) a été prise deux jours avant la démo, avec une refonte complète du front le même jour. L'hébergement de l'IA aurait dû être étudié dès la semaine 1.
 - **Le déploiement n'a pas été testé avant le jour même** : l'échec husky (#41) aurait été vu plus tôt avec une prévisualisation Vercel dès la première semaine.
-- `À COMPLÉTER` : comment se passaient les échanges avec l'équipe data (canal, fréquence, délais de réponse), et un moment précis où la communication a coincé ou a bien marché.
+- **Les décisions prises à l'oral ne sont pas toujours écrites.** Le choix de ne pas mettre le modèle en ligne s'est fait en réunion et sur Discord ; il n'apparaît dans le dépôt qu'avec l'ADR 0009, sans trace de la discussion qui l'a précédé.
 
 ## Actions
 
@@ -41,4 +40,4 @@ Un seul développeur sur ce dépôt (tech-lead), une équipe data qui maintient 
 | Traiter les pull requests Dependabot chaque lundi : fusion ou fermeture motivée | Aucune pull request Dependabot ouverte depuis plus de 7 jours |
 | Déployer une prévisualisation dès la première semaine d'un projet | Un lien de prévisualisation dans la première pull request |
 | Écrire l'ADR d'hébergement avant de choisir la stack de l'IA | Date de l'ADR antérieure à celle de la première pull request IA |
-| `À COMPLÉTER` : une action sur la communication avec l'équipe data | |
+| Résumer chaque décision prise en réunion ou sur Discord dans une issue, le jour même | Chaque ADR cite l'issue où la décision a été discutée |
