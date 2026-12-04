@@ -1,5 +1,13 @@
 # Givaudan Sales Intelligence
 
+**En ligne : https://hackathon-app-fouad.vercel.app/**
+
+> **Ce qui est simulé en ligne** (ADR [0009](docs/adr/0009-front-statique-en-ligne.md) et [0010](docs/adr/0010-deploiement.md))
+> - Le chat de l'accueil est scénarisé : la même réponse préparée à toute question, sans IA.
+> - Les données des marques (scores, fiches, signaux, contacts) sont simulées par l'équipe data.
+> - L'API Express, PostgreSQL et le copilote IA ne sont pas en ligne : ils tournent en local avec `docker compose up`.
+> - Logos et visuels © leurs marques, usage pédagogique uniquement.
+
 Un assistant de prospection pour les commerciaux de Givaudan : un chat propose des marques de cosmétiques à explorer, chacune avec une fiche (score, marché, produits, actualités) et un premier message prêt à personnaliser.
 
 **Version en ligne (ADR 0009).** Le front est statique : il lit des fichiers JSON et des images fournis par l'équipe data (`web/public/`, format dans [`docs/donnees.md`](docs/donnees.md)). Le chat de l'accueil est scénarisé, et les données sont simulées. L'API Express, PostgreSQL et le copilote IA de l'équipe data restent dans `compose.yaml`.
