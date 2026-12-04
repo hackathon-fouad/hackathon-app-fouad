@@ -1,6 +1,6 @@
 # 0009. Mettre en ligne un front statique alimenté par des fichiers JSON
 
-- Statut : proposée
+- Statut : acceptée, complétée par [0010](0010-deploiement.md)
 - Date : 2026-12-02
 - Décideurs : Fouad
 
