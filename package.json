@@ -15,12 +15,12 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "concurrently": "^10.0.7",
-    "eslint": "^10.14.0",
-    "globals": "^17.14.0",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "typescript-eslint": "^8.72.2"
+    "lint-staged": "^17.7.0",
+    "typescript-eslint": "^8.74.0"
   },
   "lint-staged": {
     "*.{ts,js}": "eslint"
